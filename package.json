@@ -1,0 +1,38 @@
+{
+    "name":  "restaurant-print-agent",
+    "version":  "1.0.0",
+    "main":  "dist/server.js",
+    "bin":  "dist/server.js",
+    "scripts":  {
+                    "start":  "ts-node src/server.ts",
+                    "build":  "tsc",
+                    "package":  "npm run build \u0026\u0026 pkg . --targets node18-win-x64 --output AgentCore.exe \u0026\u0026 %windir%\\Microsoft.NET\\Framework\\v4.0.30319\\csc.exe /target:winexe /out:RestaurantPrintAgent.exe /resource:AgentCore.exe Wrapper.cs \u0026\u0026 del AgentCore.exe"
+                },
+    "keywords":  [
+
+                 ],
+    "author":  "",
+    "license":  "ISC",
+    "description":  "",
+    "pkg":  {
+                "scripts":  "dist/**/*.js",
+                "assets":  [
+                               "src/RawPrint.exe"
+                           ]
+            },
+    "devDependencies":  {
+                            "@types/cors":  "^2.8.19",
+                            "@types/express":  "^5.0.6",
+                            "@types/node":  "^26.0.1",
+                            "pkg":  "^5.8.1",
+                            "ts-node":  "^10.9.2",
+                            "typescript":  "^6.0.3"
+                        },
+    "dependencies":  {
+                         "cors":  "^2.8.6",
+                         "dotenv":  "^17.4.2",
+                         "express":  "^5.2.1",
+                         "node-thermal-printer":  "^4.6.0",
+                         "pino":  "^8.21.0"
+                     }
+}
